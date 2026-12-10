@@ -1,75 +1,52 @@
-# React + TypeScript + Vite
+# Family Hub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Family Hub ist eine webbasierte Anwendung zur Organisation des Familienalltags.
 
-Currently, two official plugins are available:
+## Funktionen
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dashboard:** Übersicht über Termine, Aufgaben und Einkaufsartikel.
+- **Familienkalender:** Monats-, Wochen- und Tagesansicht, Familienmitglieder-Filter und wiederkehrende Termine.
+- **Aufgaben:** Aufgaben erstellen, bearbeiten, zuweisen und erledigen.
+- **Einkaufsliste:** Artikel kategorisieren, Mengen verwalten und Einkaufsstatus aktualisieren.
 
-## React Compiler
+## Screenshots
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Dashboard
+![Family Hub Dashboard](screenshots/dashboard.png)
 
-## Expanding the ESLint configuration
+### Familienkalender
+![Family Hub Calendar](screenshots/calendar.png)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Aufgaben
+![Family Hub Tasks](screenshots/tasks.png)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Einkaufsliste
+![Family Hub Shopping List](screenshots/shopping-list.png)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Technologien
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React
+- TypeScript
+- Vite
+- React Router
+- CSS
+- localStorage
 
+## Installation
+
+Voraussetzung: Node.js und npm.
+
+```bash
+git clone https://github.com/liubovdauer/family-hub.git
+cd family-hub
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Anschließend ist die Anwendung unter `http://localhost:5173` erreichbar.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Projektstatus
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Die aktuelle Version ist ein funktionsfähiger lokaler Prototyp. Die Daten werden im Browser mit localStorage gespeichert.
 
-```
+Eine zentrale Datenhaltung mit Supabase, Benutzeranmeldung und Synchronisierung zwischen mehreren Geräten ist geplant.
